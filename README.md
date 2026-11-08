@@ -12,6 +12,17 @@ The contact section invites professional and personal conversations, with a prom
 
 It is a static site designed for GitHub Pages. Changes merged into `main` deploy through the included GitHub Actions workflow.
 
+The BridgeFund chapters are password protected. The intro and year headings stay public; each year body ships only as AES-256-GCM ciphertext in `public/story.enc.js` (key derived from one shared password with PBKDF2-SHA256, 600,000 iterations). Opening a year shows a password form and the contact email. The correct password decrypts the story in the browser, and the derived key is kept in sessionStorage for that browser session. Because the ciphertext is public, use a long random password. The plaintext lives in the gitignored `story/story.html`, never in the repository. To edit the story:
+
+```sh
+read -rs STORY_PASSWORD && export STORY_PASSWORD
+node scripts/story.mjs decrypt   # public/story.enc.js -> story/story.html
+# edit story/story.html
+node scripts/story.mjs encrypt   # story/story.html -> public/story.enc.js
+```
+
+To change the password, decrypt with the old one and encrypt with the new one. Story tests need the password: `STORY_PASSWORD=... node tests/story-lock.cjs` checks that no published file contains the plaintext, the wrong password is rejected, and unlocking reveals all chapters with working accordions.
+
 “My Work” contains the BridgeFund story organised by year, introduced by a short explanation of its practical lessons and purpose. Years one through four contain six, nine, seven and six chapters respectively, each with a recap. Year four is explicitly in progress and closes with a reflection across the whole story. Native HTML details and summary elements support mouse, touch and keyboard. Shared name attributes allow only one year and one chapter (including recaps) to be open at a time; opening a chapter keeps its parent year open. A toggle listener resets nested chapters when their year closes. All years and chapters are collapsed on initial load.
 
 Opening a year or chapter preserves the clicked heading's viewport position synchronously while the previous section closes, preventing a layout jump before the animation. It then positions the heading 16 pixels below the fixed navigation after the accordion layout settles. Native smooth scrolling makes the change of reading position visible; visitors with prefers-reduced-motion enabled receive an instant scroll instead. The browser controls the animation duration and easing. The accordion regression test checks the first frame as well as final alignment.

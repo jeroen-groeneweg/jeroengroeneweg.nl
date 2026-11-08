@@ -1,8 +1,9 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
+const { decryptStory } = require('./story-unlock.cjs');
 
-const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
+// Run with: STORY_PASSWORD=... node tests/story-resources.cjs
+(async () => {
+const html = await decryptStory();
 const resources = [...html.matchAll(/<div class="story-resource">([\s\S]*?)<\/div>/g)];
 assert.equal(resources.length, 28, 'Every chapter should have a resource');
 const urls = new Set();
@@ -24,3 +25,7 @@ for (const [, resource] of resources) {
 }
 assert.ok(sreBookCount <= 1, 'Do not repeat chapters from the same SRE book');
 console.log('PASS: 28 unique chapter resources');
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

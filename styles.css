@@ -430,6 +430,62 @@ h2 em {
   background: #ffffff;
   padding: 0 28px 12px;
 }
+.story-lock {
+  padding: 24px 0 16px;
+}
+.bridgefund-story .story-lock p + p {
+  margin-top: 8px;
+}
+.story-lock-title {
+  font-weight: 700;
+}
+.story-lock a {
+  color: var(--teal);
+}
+.story-lock-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 20px;
+}
+.story-lock label {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 220px;
+  max-width: 360px;
+  font-size: 14px;
+}
+.story-lock input,
+.story-lock button {
+  font: inherit;
+  font-size: 16px;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.story-lock input {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.story-lock button {
+  border: 0;
+  background: var(--teal);
+  color: #ffffff;
+  cursor: pointer;
+}
+.story-lock button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.story-lock input:focus-visible,
+.story-lock button:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+.bridgefund-story .story-lock-error {
+  color: #b42318;
+  margin-top: 12px;
+}
 .story-acknowledgement {
   border-top: 1px solid var(--line);
   margin-top: 32px;
