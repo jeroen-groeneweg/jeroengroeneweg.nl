@@ -18,41 +18,42 @@
 }
 /* Alternative palettes chosen from the menu (theme.js). Brand logos and
    résumé card colours stay fixed in every theme. */
-:root[data-theme="dune"] {
-  /* Warm stone neutrals with a single amber accent (Tailwind stone/amber scales). */
-  --ink: #1c1917;
-  --deep: #292524;
-  --teal: #92400e;
-  --cream: #f5f5f4;
-  --violet: #b45309;
-  --green: #78716c;
-  --accent: #fde68a;
-  --accent-soft: #d6d3d1;
-  --accent-bright: #fbbf24;
-  --tint: #fffbeb;
-  --paper: #fafaf9;
-  --muted: #57534e;
-  --panel: #44403c;
-  --panel-ink: #e7e5e4;
-  --panel-line: #78716c;
+:root[data-theme="amethyst"] {
+  /* Complementary purple and gold, structured like Ocean: deep base, vivid
+     orb in the base hue, opposite hue for the second orb and highlights. */
+  --deep: #2f0646;
+  --ink: #2b1537;
+  --teal: #631093;
+  --cream: #f6f3ea;
+  --violet: #c139ef;
+  --green: #b6940c;
+  --accent: #f7e6a1;
+  --accent-soft: #e1d398;
+  --accent-bright: #f0d04c;
+  --tint: #f6effa;
+  --paper: #fbfaf4;
+  --muted: #604b6c;
+  --panel: #3b1353;
+  --panel-ink: #ede2f3;
+  --panel-line: #6e4785;
 }
-:root[data-theme="rose"] {
-  /* Cool zinc neutrals with a single rose accent (Tailwind zinc/rose scales). */
-  --ink: #18181b;
-  --deep: #18181b;
-  --teal: #be123c;
-  --cream: #f4f4f5;
-  --violet: #d64565;
-  --green: #52525b;
-  --accent: #fecdd3;
-  --accent-soft: #d4d4d8;
-  --accent-bright: #fb7185;
-  --tint: #fff1f2;
-  --paper: #fafafa;
-  --muted: #52525b;
-  --panel: #27272a;
-  --panel-ink: #e4e4e7;
-  --panel-line: #52525b;
+:root[data-theme="crimson"] {
+  /* Complementary crimson and aqua, structured like Ocean. */
+  --deep: #460611;
+  --ink: #37151b;
+  --teal: #931026;
+  --cream: #eaf6f5;
+  --violet: #ee2b3b;
+  --green: #0bada7;
+  --accent: #a1f7f4;
+  --accent-soft: #98e1df;
+  --accent-bright: #4cf0eb;
+  --tint: #faeff1;
+  --paper: #f4fbfb;
+  --muted: #6c4b51;
+  --panel: #53131e;
+  --panel-ink: #f3e2e5;
+  --panel-line: #854752;
 }
 * {
   box-sizing: border-box;

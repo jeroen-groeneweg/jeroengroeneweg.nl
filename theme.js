@@ -3,7 +3,7 @@
 // applies before first paint; the menu dropdown lists the themes below.
 (() => {
   const storageKey = 'color-theme';
-  const themes = { ocean: 'Ocean', dune: 'Dune', rose: 'Rose' };
+  const themes = { ocean: 'Ocean', amethyst: 'Amethyst', crimson: 'Crimson' };
   const defaultTheme = 'ocean';
 
   function apply(theme) {

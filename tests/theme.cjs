@@ -25,20 +25,20 @@ const { chromium } = require('playwright');
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.particle')).backgroundColor), 'rgb(167, 244, 221)');
       assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('.grid')).backgroundImage), 'none');
       const select = page.locator('#theme-select');
-      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Dune', 'Rose']);
+      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Amethyst', 'Crimson']);
       assert.equal(await select.inputValue(), 'ocean');
 
       if (width < 760) await page.click('.menu-button');
-      await select.selectOption('dune');
-      assert.equal(await theme(), 'dune');
-      assert.equal(await deep(), 'rgb(41, 37, 36)');
-      await select.selectOption('rose');
-      assert.equal(await theme(), 'rose');
-      assert.equal(await deep(), 'rgb(24, 24, 27)');
+      await select.selectOption('amethyst');
+      assert.equal(await theme(), 'amethyst');
+      assert.equal(await deep(), 'rgb(47, 6, 70)');
+      await select.selectOption('crimson');
+      assert.equal(await theme(), 'crimson');
+      assert.equal(await deep(), 'rgb(70, 6, 17)');
 
       await page.reload();
-      assert.equal(await theme(), 'rose', 'choice persists');
-      assert.equal(await select.inputValue(), 'rose');
+      assert.equal(await theme(), 'crimson', 'choice persists');
+      assert.equal(await select.inputValue(), 'crimson');
 
       if (width < 760) await page.click('.menu-button');
       await select.selectOption('ocean');
