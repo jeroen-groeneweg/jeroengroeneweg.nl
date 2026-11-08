@@ -1,14 +1,13 @@
-// Colour themes: the default palette lives in :root, alternatives in
-// :root[data-theme="..."] (styles.css). Loaded in <head> so a saved theme
-// applies before first paint; the menu dropdown lists the themes below.
+// Colour themes: Ocean's palette lives in :root, the others override it under
+// :root[data-theme="..."] (styles.css). Loaded in <head> so the theme applies
+// before first paint; the menu dropdown lists the themes below.
 (() => {
   const storageKey = 'color-theme';
-  const themes = { ocean: 'Ocean', amethyst: 'Amethyst', crimson: 'Crimson' };
-  const defaultTheme = 'ocean';
+  const themes = { ocean: 'Ocean', lagoon: 'Lagoon', whisper: 'Whisper', moments: 'Moments' };
+  const defaultTheme = 'whisper';
 
   function apply(theme) {
-    if (theme === defaultTheme) delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
   }
 
   const stored = localStorage.getItem(storageKey);
