@@ -10,6 +10,8 @@ Earlier Work reproduces the three executive résumé cards with their original t
 
 The contact section invites professional and personal conversations, with a prominent email-address link, LinkedIn and a downloadable résumé. It uses the site's light cream background and dark text; decorative particles animate only when reduced motion is not requested. Run `node tests/contact.cjs` to verify contact links, the PDF asset, responsive fit and reduced-motion behaviour.
 
+Colour themes: the menu has a Theme button that cycles between Ocean (the original navy, teal and cream palette, the default) and Ember (aubergine, terracotta and amber). Palettes are CSS custom properties in `styles.css`: Ocean in `:root`, alternatives under `:root[data-theme="..."]`. `theme.js` loads in the head so a saved choice (localStorage) applies before first paint. Brand logos and résumé card colours stay fixed. To add a theme, add a `data-theme` block and its name to `theme.js`. Run `node tests/theme.cjs` to check the default, switching and persistence.
+
 It is a static site designed for GitHub Pages. Changes merged into `main` deploy through the included GitHub Actions workflow.
 
 The BridgeFund chapters are password protected. The intro and year headings stay public; each year body ships only as AES-256-GCM ciphertext in `public/story.enc.js` (key derived from one shared password with PBKDF2-SHA256, 600,000 iterations). Opening a year shows a password form and the contact email. The correct password decrypts the story in the browser, and the derived key is kept in sessionStorage for that browser session. Because the ciphertext is public, use a long random password. The plaintext lives in the gitignored `story/story.html`, never in the repository. To edit the story:
