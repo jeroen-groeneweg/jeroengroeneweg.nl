@@ -18,39 +18,41 @@
 }
 /* Alternative palettes chosen from the menu (theme.js). Brand logos and
    résumé card colours stay fixed in every theme. */
-:root[data-theme="ember"] {
-  --ink: #2b1d2f;
-  --deep: #2a1633;
-  --teal: #a8452b;
-  --cream: #f7efe7;
-  --violet: #d0602f;
-  --green: #e9a23b;
-  --accent: #ffd6a5;
-  --accent-soft: #f2b58a;
-  --accent-bright: #ff9f5a;
-  --tint: #f9ebe4;
-  --paper: #fcf4ec;
-  --muted: #5e4a5c;
-  --panel: #3b2044;
-  --panel-ink: #f1e3e8;
-  --panel-line: #6e4a78;
+:root[data-theme="dune"] {
+  /* Warm stone neutrals with a single amber accent (Tailwind stone/amber scales). */
+  --ink: #1c1917;
+  --deep: #292524;
+  --teal: #92400e;
+  --cream: #f5f5f4;
+  --violet: #b45309;
+  --green: #78716c;
+  --accent: #fde68a;
+  --accent-soft: #d6d3d1;
+  --accent-bright: #fbbf24;
+  --tint: #fffbeb;
+  --paper: #fafaf9;
+  --muted: #57534e;
+  --panel: #44403c;
+  --panel-ink: #e7e5e4;
+  --panel-line: #78716c;
 }
-:root[data-theme="forest"] {
-  --ink: #14241d;
-  --deep: #0e2a20;
-  --teal: #1f6f43;
-  --cream: #f3f0e6;
-  --violet: #d1497a;
-  --green: #f2c14e;
-  --accent: #f7d58b;
-  --accent-soft: #b9dcae;
-  --accent-bright: #f2c14e;
-  --tint: #e9f1e6;
-  --paper: #faf7ee;
-  --muted: #4b5a50;
-  --panel: #1a3a2d;
-  --panel-ink: #e3eee6;
-  --panel-line: #3f6b55;
+:root[data-theme="rose"] {
+  /* Cool zinc neutrals with a single rose accent (Tailwind zinc/rose scales). */
+  --ink: #18181b;
+  --deep: #18181b;
+  --teal: #be123c;
+  --cream: #f4f4f5;
+  --violet: #d64565;
+  --green: #52525b;
+  --accent: #fecdd3;
+  --accent-soft: #d4d4d8;
+  --accent-bright: #fb7185;
+  --tint: #fff1f2;
+  --paper: #fafafa;
+  --muted: #52525b;
+  --panel: #27272a;
+  --panel-ink: #e4e4e7;
+  --panel-line: #52525b;
 }
 * {
   box-sizing: border-box;
