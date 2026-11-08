@@ -19,19 +19,26 @@
 /* Alternative themes keep Ocean's navy base and light sections; they only
    swap the purple shape (--violet) and the green shape and highlights
    (--green, --accent*). Brand logos and résumé card colours stay fixed. */
-:root[data-theme="azure"] {
-  --violet: #1e88e5;
-  --green: #e0a800;
-  --accent: #ffe58a;
-  --accent-soft: #f5d98a;
-  --accent-bright: #ffd23f;
+:root[data-theme="lagoon"] {
+  --violet: #5a8c80;
+  --green: #7a9a5e;
+  --accent: #c9d9b0;
+  --accent-soft: #b5c79c;
+  --accent-bright: #b5c79c;
 }
-:root[data-theme="tropic"] {
-  --violet: #d6337a;
-  --green: #5f9e1c;
-  --accent: #d4f7a1;
-  --accent-soft: #bfe39a;
-  --accent-bright: #a3e635;
+:root[data-theme="whisper"] {
+  --violet: #9a7a92;
+  --green: #a2948a;
+  --accent: #e4ddd8;
+  --accent-soft: #cdbfca;
+  --accent-bright: #c4adbd;
+}
+:root[data-theme="moments"] {
+  --violet: #958770;
+  --green: #5d6b7a;
+  --accent: #e6dccb;
+  --accent-soft: #cdc4b4;
+  --accent-bright: #ddd5c4;
 }
 * {
   box-sizing: border-box;

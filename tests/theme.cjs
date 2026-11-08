@@ -26,22 +26,22 @@ const { chromium } = require('playwright');
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.particle')).backgroundColor), 'rgb(167, 244, 221)');
       assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('.grid')).backgroundImage), 'none');
       const select = page.locator('#theme-select');
-      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Azure', 'Tropic']);
+      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Lagoon', 'Whisper', 'Moments']);
       assert.equal(await select.inputValue(), 'ocean');
 
       if (width < 760) await page.click('.menu-button');
-      await select.selectOption('azure');
-      assert.equal(await theme(), 'azure');
+      await select.selectOption('lagoon');
+      assert.equal(await theme(), 'lagoon');
       assert.equal(await deep(), 'rgb(6, 49, 71)', 'navy base is shared');
-      assert.equal(await orb(), 'rgb(30, 136, 229)');
-      await select.selectOption('tropic');
-      assert.equal(await theme(), 'tropic');
+      assert.equal(await orb(), 'rgb(90, 140, 128)');
+      await select.selectOption('moments');
+      assert.equal(await theme(), 'moments');
       assert.equal(await deep(), 'rgb(6, 49, 71)', 'navy base is shared');
-      assert.equal(await orb(), 'rgb(214, 51, 122)');
+      assert.equal(await orb(), 'rgb(149, 135, 112)');
 
       await page.reload();
-      assert.equal(await theme(), 'tropic', 'choice persists');
-      assert.equal(await select.inputValue(), 'tropic');
+      assert.equal(await theme(), 'moments', 'choice persists');
+      assert.equal(await select.inputValue(), 'moments');
 
       if (width < 760) await page.click('.menu-button');
       await select.selectOption('ocean');
