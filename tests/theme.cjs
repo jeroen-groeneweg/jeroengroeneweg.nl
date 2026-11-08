@@ -11,6 +11,7 @@ const { chromium } = require('playwright');
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
       const deep = () => page.evaluate(() => getComputedStyle(document.querySelector('.hero')).backgroundColor);
+      const orb = () => page.evaluate(() => getComputedStyle(document.querySelector('.orb-violet')).backgroundColor);
       const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
 
       assert.equal(await theme(), undefined, 'Ocean is the default');
@@ -25,20 +26,22 @@ const { chromium } = require('playwright');
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.particle')).backgroundColor), 'rgb(167, 244, 221)');
       assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('.grid')).backgroundImage), 'none');
       const select = page.locator('#theme-select');
-      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Amethyst', 'Crimson']);
+      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Sunset', 'Tropic']);
       assert.equal(await select.inputValue(), 'ocean');
 
       if (width < 760) await page.click('.menu-button');
-      await select.selectOption('amethyst');
-      assert.equal(await theme(), 'amethyst');
-      assert.equal(await deep(), 'rgb(47, 6, 70)');
-      await select.selectOption('crimson');
-      assert.equal(await theme(), 'crimson');
-      assert.equal(await deep(), 'rgb(70, 6, 17)');
+      await select.selectOption('sunset');
+      assert.equal(await theme(), 'sunset');
+      assert.equal(await deep(), 'rgb(6, 49, 71)', 'navy base is shared');
+      assert.equal(await orb(), 'rgb(232, 84, 46)');
+      await select.selectOption('tropic');
+      assert.equal(await theme(), 'tropic');
+      assert.equal(await deep(), 'rgb(6, 49, 71)', 'navy base is shared');
+      assert.equal(await orb(), 'rgb(214, 51, 122)');
 
       await page.reload();
-      assert.equal(await theme(), 'crimson', 'choice persists');
-      assert.equal(await select.inputValue(), 'crimson');
+      assert.equal(await theme(), 'tropic', 'choice persists');
+      assert.equal(await select.inputValue(), 'tropic');
 
       if (width < 760) await page.click('.menu-button');
       await select.selectOption('ocean');
