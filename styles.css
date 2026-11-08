@@ -42,18 +42,18 @@
 }
 
 :root[data-theme="tweakers"] {
-  --violet: #e0306a;
-  --green: #8a9618;
+  --violet: #a11236;
+  --green: #8e9800;
   --accent: #e2ed45;
   --accent-soft: #ddea3d;
   --accent-bright: #e2ed45;
 }
 
 :root[data-theme="dpg"] {
-  --violet: #e0207f;
-  --green: #7b3ea0;
+  --violet: #7b3ea0;
+  --green: #d30a71;
   --accent: #ffbc27;
-  --accent-soft: #ffd27a;
+  --accent-soft: #ffbc27;
   --accent-bright: #e84b39;
 }
 * {
