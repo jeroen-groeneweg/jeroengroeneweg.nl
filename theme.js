@@ -3,7 +3,7 @@
 // applies before first paint; the menu dropdown lists the themes below.
 (() => {
   const storageKey = 'color-theme';
-  const themes = { ocean: 'Ocean', ember: 'Ember', graphite: 'Graphite' };
+  const themes = { ocean: 'Ocean', ember: 'Ember', forest: 'Forest' };
   const defaultTheme = 'ocean';
 
   function apply(theme) {
