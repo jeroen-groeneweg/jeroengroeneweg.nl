@@ -15,20 +15,34 @@ const { chromium } = require('playwright');
 
       assert.equal(await theme(), undefined, 'Ocean is the default');
       assert.equal(await deep(), 'rgb(6, 49, 71)');
-      assert.equal(await page.textContent('.theme-toggle'), 'Theme: Ocean');
+      // Every Ocean palette variable must resolve (a self-referencing one is empty).
+      const empty = await page.evaluate(() => {
+        const root = getComputedStyle(document.documentElement);
+        return ['--accent', '--accent-soft', '--accent-bright', '--tint', '--paper', '--muted', '--panel', '--panel-ink', '--panel-line', '--line']
+          .filter((name) => !root.getPropertyValue(name).trim());
+      });
+      assert.deepEqual(empty, [], 'Ocean variables resolve');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.particle')).backgroundColor), 'rgb(167, 244, 221)');
+      assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('.grid')).backgroundImage), 'none');
+      const select = page.locator('#theme-select');
+      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Amethyst', 'Crimson']);
+      assert.equal(await select.inputValue(), 'ocean');
 
       if (width < 760) await page.click('.menu-button');
-      await page.click('.theme-toggle');
-      assert.equal(await theme(), 'ember');
-      assert.equal(await page.textContent('.theme-toggle'), 'Theme: Ember');
-      assert.equal(await deep(), 'rgb(42, 22, 51)');
+      await select.selectOption('amethyst');
+      assert.equal(await theme(), 'amethyst');
+      assert.equal(await deep(), 'rgb(47, 6, 70)');
+      await select.selectOption('crimson');
+      assert.equal(await theme(), 'crimson');
+      assert.equal(await deep(), 'rgb(70, 6, 17)');
 
       await page.reload();
-      assert.equal(await theme(), 'ember', 'choice persists');
+      assert.equal(await theme(), 'crimson', 'choice persists');
+      assert.equal(await select.inputValue(), 'crimson');
 
       if (width < 760) await page.click('.menu-button');
-      await page.click('.theme-toggle');
-      assert.equal(await theme(), undefined, 'cycles back to Ocean');
+      await select.selectOption('ocean');
+      assert.equal(await theme(), undefined, 'back to Ocean');
       await page.close();
       console.log('PASS theme switch and persistence at ' + width + 'px');
     }

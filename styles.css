@@ -5,35 +5,55 @@
   --cream: #f6eee3;
   --violet: #6a42f4;
   --green: #06ad93;
-  --accent: var(--accent);
-  --accent-soft: var(--accent-soft);
-  --accent-bright: var(--accent-bright);
-  --tint: var(--tint);
-  --paper: var(--paper);
-  --muted: var(--muted);
-  --panel: var(--panel);
-  --panel-ink: var(--panel-ink);
-  --panel-line: var(--panel-line);
+  --accent: #a7f4dd;
+  --accent-soft: #91e1d7;
+  --accent-bright: #68e2d1;
+  --tint: #eef5f5;
+  --paper: #fbf6ef;
+  --muted: #465369;
+  --panel: #123e4b;
+  --panel-ink: #e0ecef;
+  --panel-line: #47717d;
   --line: color-mix(in srgb, var(--ink) 18%, transparent);
 }
-/* Ember: an alternative palette chosen from the menu (theme.js). Brand logos
-   and résumé card colours stay fixed in every theme. */
-:root[data-theme="ember"] {
-  --ink: #2b1d2f;
-  --deep: #2a1633;
-  --teal: #a8452b;
-  --cream: #f7efe7;
-  --violet: #d0602f;
-  --green: #e9a23b;
-  --accent: #ffd6a5;
-  --accent-soft: #f2b58a;
-  --accent-bright: #ff9f5a;
-  --tint: #f9ebe4;
-  --paper: #fcf4ec;
-  --muted: #5e4a5c;
-  --panel: #3b2044;
-  --panel-ink: #f1e3e8;
-  --panel-line: #6e4a78;
+/* Alternative palettes chosen from the menu (theme.js). Brand logos and
+   résumé card colours stay fixed in every theme. */
+:root[data-theme="amethyst"] {
+  /* Complementary purple and gold, structured like Ocean: deep base, vivid
+     orb in the base hue, opposite hue for the second orb and highlights. */
+  --deep: #2f0646;
+  --ink: #2b1537;
+  --teal: #631093;
+  --cream: #f6f3ea;
+  --violet: #c139ef;
+  --green: #b6940c;
+  --accent: #f7e6a1;
+  --accent-soft: #e1d398;
+  --accent-bright: #f0d04c;
+  --tint: #f6effa;
+  --paper: #fbfaf4;
+  --muted: #604b6c;
+  --panel: #3b1353;
+  --panel-ink: #ede2f3;
+  --panel-line: #6e4785;
+}
+:root[data-theme="crimson"] {
+  /* Complementary crimson and aqua, structured like Ocean. */
+  --deep: #460611;
+  --ink: #37151b;
+  --teal: #931026;
+  --cream: #eaf6f5;
+  --violet: #ee2b3b;
+  --green: #0bada7;
+  --accent: #a1f7f4;
+  --accent-soft: #98e1df;
+  --accent-bright: #4cf0eb;
+  --tint: #faeff1;
+  --paper: #f4fbfb;
+  --muted: #6c4b51;
+  --panel: #53131e;
+  --panel-ink: #f3e2e5;
+  --panel-line: #854752;
 }
 * {
   box-sizing: border-box;
@@ -138,30 +158,48 @@ a {
   }
 }
 .nav-links {
+  align-items: center;
   display: flex;
   gap: 30px;
 }
 .nav-links a,
-.theme-toggle {
+.theme-picker {
   color: #fff;
   font-family: "DM Mono", monospace;
   font-size: 13px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.nav-links a:hover,
-.theme-toggle:hover {
+.nav-links a:hover {
   color: var(--accent);
 }
-.theme-toggle {
-  background: none;
-  border: 0;
+.theme-picker {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.theme-picker select {
+  appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+  border-radius: 6px;
+  color: var(--accent);
   cursor: pointer;
-  padding: 0;
-  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 4px 26px 4px 8px;
+  text-transform: inherit;
 }
-.theme-toggle span {
-  color: var(--accent);
+.theme-picker select:hover {
+  border-color: var(--accent);
+}
+.theme-picker select:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+.theme-picker option {
+  background: #fff;
+  color: #17244b;
 }
 .menu-button {
   display: none;
@@ -1328,6 +1366,7 @@ footer {
     text-transform: uppercase;
   }
   .nav-links {
+    align-items: flex-start;
     background: var(--deep);
     display: none;
     flex-direction: column;
