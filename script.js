@@ -12,7 +12,8 @@ document.querySelectorAll('.story-year').forEach((year) => {
 
 // Wait for sibling content to close and the layout to settle before
 // placing the newly opened heading below the fixed navigation.
-document.querySelectorAll('.story-year, .story-chapter').forEach((section) => {
+// story-lock.js also calls this for chapters it reveals after unlocking.
+function bindStorySection(section) {
   const heading = section.querySelector(':scope > summary');
   heading.addEventListener('click', (event) => {
     if (section.open || event.defaultPrevented || event.target.closest('a, button')) return;
@@ -43,7 +44,8 @@ document.querySelectorAll('.story-year, .story-chapter').forEach((section) => {
       });
     });
   });
-});
+}
+document.querySelectorAll('.story-year, .story-chapter').forEach(bindStorySection);
 
 const particles = document.querySelector('.particles');
 const particleCount = 64;

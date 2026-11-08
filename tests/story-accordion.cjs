@@ -2,8 +2,9 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
+const { unlockStory } = require('./story-unlock.cjs');
 
-// Run with: node tests/story-accordion.cjs
+// Run with: STORY_PASSWORD=... node tests/story-accordion.cjs
 async function main() {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -20,6 +21,7 @@ async function main() {
         };
       });
       await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+      await unlockStory(page);
       const year = (number) => page.locator('#bridgefund-year-' + number);
       const chapter = (number) => page.locator('#bridgefund-year-1-chapter-' + number);
       const openCount = () => page.locator('.bridgefund-story details[open]').count();

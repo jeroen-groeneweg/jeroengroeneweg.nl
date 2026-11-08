@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
+const { unlockStory } = require('./story-unlock.cjs');
 
 (async () => {
   const browser = await chromium.launch();
@@ -9,6 +10,7 @@ const path = require('node:path');
     for (const width of [320, 390, 760, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 1100 } });
       await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+      await unlockStory(page);
       const cards = page.locator('.resume-card');
       assert.equal(await cards.count(), 3);
       assert.deepEqual(await cards.locator('h3').allTextContents(), ['BridgeFund', 'DPG Media', 'Tweakers']);
