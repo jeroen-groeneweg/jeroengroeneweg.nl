@@ -26,14 +26,14 @@ const { chromium } = require('playwright');
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.particle')).backgroundColor), 'rgb(167, 244, 221)');
       assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('.grid')).backgroundImage), 'none');
       const select = page.locator('#theme-select');
-      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Sunset', 'Tropic']);
+      assert.deepEqual(await select.locator('option').allTextContents(), ['Ocean', 'Azure', 'Tropic']);
       assert.equal(await select.inputValue(), 'ocean');
 
       if (width < 760) await page.click('.menu-button');
-      await select.selectOption('sunset');
-      assert.equal(await theme(), 'sunset');
+      await select.selectOption('azure');
+      assert.equal(await theme(), 'azure');
       assert.equal(await deep(), 'rgb(6, 49, 71)', 'navy base is shared');
-      assert.equal(await orb(), 'rgb(232, 84, 46)');
+      assert.equal(await orb(), 'rgb(30, 136, 229)');
       await select.selectOption('tropic');
       assert.equal(await theme(), 'tropic');
       assert.equal(await deep(), 'rgb(6, 49, 71)', 'navy base is shared');

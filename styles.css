@@ -19,12 +19,12 @@
 /* Alternative themes keep Ocean's navy base and light sections; they only
    swap the purple shape (--violet) and the green shape and highlights
    (--green, --accent*). Brand logos and résumé card colours stay fixed. */
-:root[data-theme="sunset"] {
-  --violet: #e8542e;
-  --green: #d98a0b;
-  --accent: #ffd98a;
-  --accent-soft: #f5c98a;
-  --accent-bright: #ffb347;
+:root[data-theme="azure"] {
+  --violet: #1e88e5;
+  --green: #e0a800;
+  --accent: #ffe58a;
+  --accent-soft: #f5d98a;
+  --accent-bright: #ffd23f;
 }
 :root[data-theme="tropic"] {
   --violet: #d6337a;

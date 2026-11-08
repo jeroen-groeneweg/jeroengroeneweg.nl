@@ -3,7 +3,7 @@
 // applies before first paint; the menu dropdown lists the themes below.
 (() => {
   const storageKey = 'color-theme';
-  const themes = { ocean: 'Ocean', sunset: 'Sunset', tropic: 'Tropic' };
+  const themes = { ocean: 'Ocean', azure: 'Azure', tropic: 'Tropic' };
   const defaultTheme = 'ocean';
 
   function apply(theme) {
