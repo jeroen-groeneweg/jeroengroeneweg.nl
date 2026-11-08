@@ -15,6 +15,15 @@ const { chromium } = require('playwright');
 
       assert.equal(await theme(), undefined, 'Ocean is the default');
       assert.equal(await deep(), 'rgb(6, 49, 71)');
+      // Every Ocean palette variable must resolve (a self-referencing one is empty).
+      const empty = await page.evaluate(() => {
+        const root = getComputedStyle(document.documentElement);
+        return ['--accent', '--accent-soft', '--accent-bright', '--tint', '--paper', '--muted', '--panel', '--panel-ink', '--panel-line', '--line']
+          .filter((name) => !root.getPropertyValue(name).trim());
+      });
+      assert.deepEqual(empty, [], 'Ocean variables resolve');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.particle')).backgroundColor), 'rgb(167, 244, 221)');
+      assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('.grid')).backgroundImage), 'none');
       assert.equal(await page.textContent('.theme-toggle'), 'Theme: Ocean');
 
       if (width < 760) await page.click('.menu-button');

@@ -5,15 +5,15 @@
   --cream: #f6eee3;
   --violet: #6a42f4;
   --green: #06ad93;
-  --accent: var(--accent);
-  --accent-soft: var(--accent-soft);
-  --accent-bright: var(--accent-bright);
-  --tint: var(--tint);
-  --paper: var(--paper);
-  --muted: var(--muted);
-  --panel: var(--panel);
-  --panel-ink: var(--panel-ink);
-  --panel-line: var(--panel-line);
+  --accent: #a7f4dd;
+  --accent-soft: #91e1d7;
+  --accent-bright: #68e2d1;
+  --tint: #eef5f5;
+  --paper: #fbf6ef;
+  --muted: #465369;
+  --panel: #123e4b;
+  --panel-ink: #e0ecef;
+  --panel-line: #47717d;
   --line: color-mix(in srgb, var(--ink) 18%, transparent);
 }
 /* Ember: an alternative palette chosen from the menu (theme.js). Brand logos
