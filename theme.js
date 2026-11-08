@@ -1,10 +1,10 @@
-// Colour themes: Ocean's palette lives in :root, the others override it under
+// Colour themes: BridgeFund's palette lives in :root, the others override it under
 // :root[data-theme="..."] (styles.css). Loaded in <head> so the theme applies
 // before first paint; the menu dropdown lists the themes below.
 (() => {
   const storageKey = 'color-theme';
-  const themes = { ocean: 'Ocean', lagoon: 'Lagoon', whisper: 'Whisper', moments: 'Moments' };
-  const defaultTheme = 'whisper';
+  const themes = { bridgefund: 'BridgeFund', dpg: 'DPG', tweakers: 'Tweakers' };
+  const defaultTheme = 'tweakers';
 
   function apply(theme) {
     document.documentElement.dataset.theme = theme;
