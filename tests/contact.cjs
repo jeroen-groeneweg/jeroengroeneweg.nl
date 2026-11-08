@@ -14,7 +14,7 @@ const fs = require('node:fs');
       assert.equal(await contact.locator('a').count(), 3);
       assert.equal(await contact.getByRole('link', { name: 'Connect on LinkedIn' }).locator('svg[aria-hidden="true"]').count(), 1);
       assert.equal(await contact.getByRole('link', { name: 'jeroen.groeneweg@gmail.com' }).getAttribute('href'), 'mailto:jeroen.groeneweg@gmail.com');
-      assert.equal(await contact.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(246, 238, 227)');
+      assert.equal(await contact.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(244, 245, 233)');
       const pdf = await contact.getByRole('link', { name: 'Download my résumé' }).getAttribute('href');
       assert.equal(fs.readFileSync(path.resolve(__dirname, '..', pdf)).subarray(0, 5).toString(), '%PDF-');
       assert.ok(await contact.evaluate(el => [...el.querySelectorAll('a, h2, p')].every(child => {
