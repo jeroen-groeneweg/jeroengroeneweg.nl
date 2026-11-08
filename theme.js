@@ -1,28 +1,27 @@
 // Colour themes: the default palette lives in :root, alternatives in
 // :root[data-theme="..."] (styles.css). Loaded in <head> so a saved theme
-// applies before first paint; the menu button cycles through the list.
+// applies before first paint; the menu dropdown lists the themes below.
 (() => {
   const storageKey = 'color-theme';
-  const themes = ['ocean', 'ember'];
-  const labels = { ocean: 'Ocean', ember: 'Ember' };
+  const themes = { ocean: 'Ocean', ember: 'Ember', graphite: 'Graphite' };
+  const defaultTheme = 'ocean';
 
   function apply(theme) {
-    if (theme === 'ocean') delete document.documentElement.dataset.theme;
+    if (theme === defaultTheme) delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = theme;
   }
 
-  let current = themes.includes(localStorage.getItem(storageKey)) ? localStorage.getItem(storageKey) : 'ocean';
+  const stored = localStorage.getItem(storageKey);
+  const current = Object.hasOwn(themes, stored) ? stored : defaultTheme;
   apply(current);
 
   document.addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('.theme-toggle');
-    const label = button.querySelector('span');
-    label.textContent = labels[current];
-    button.addEventListener('click', () => {
-      current = themes[(themes.indexOf(current) + 1) % themes.length];
-      localStorage.setItem(storageKey, current);
-      apply(current);
-      label.textContent = labels[current];
+    const select = document.querySelector('#theme-select');
+    for (const [value, label] of Object.entries(themes)) select.add(new Option(label, value));
+    select.value = current;
+    select.addEventListener('change', () => {
+      localStorage.setItem(storageKey, select.value);
+      apply(select.value);
     });
   });
 })();

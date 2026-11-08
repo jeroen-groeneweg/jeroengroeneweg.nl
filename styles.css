@@ -16,8 +16,8 @@
   --panel-line: #47717d;
   --line: color-mix(in srgb, var(--ink) 18%, transparent);
 }
-/* Ember: an alternative palette chosen from the menu (theme.js). Brand logos
-   and résumé card colours stay fixed in every theme. */
+/* Alternative palettes chosen from the menu (theme.js). Brand logos and
+   résumé card colours stay fixed in every theme. */
 :root[data-theme="ember"] {
   --ink: #2b1d2f;
   --deep: #2a1633;
@@ -34,6 +34,23 @@
   --panel: #3b2044;
   --panel-ink: #f1e3e8;
   --panel-line: #6e4a78;
+}
+:root[data-theme="graphite"] {
+  --ink: #1f1f24;
+  --deep: #18181c;
+  --teal: #4338ca;
+  --cream: #f3f3f0;
+  --violet: #5b5bd6;
+  --green: #a3d635;
+  --accent: #d9f99d;
+  --accent-soft: #c7c3fb;
+  --accent-bright: #b5f04a;
+  --tint: #eceef6;
+  --paper: #f8f8f5;
+  --muted: #52525b;
+  --panel: #26262c;
+  --panel-ink: #e4e4e8;
+  --panel-line: #4a4a55;
 }
 * {
   box-sizing: border-box;
@@ -138,30 +155,48 @@ a {
   }
 }
 .nav-links {
+  align-items: center;
   display: flex;
   gap: 30px;
 }
 .nav-links a,
-.theme-toggle {
+.theme-picker {
   color: #fff;
   font-family: "DM Mono", monospace;
   font-size: 13px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.nav-links a:hover,
-.theme-toggle:hover {
+.nav-links a:hover {
   color: var(--accent);
 }
-.theme-toggle {
-  background: none;
-  border: 0;
+.theme-picker {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.theme-picker select {
+  appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+  border-radius: 6px;
+  color: var(--accent);
   cursor: pointer;
-  padding: 0;
-  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 4px 26px 4px 8px;
+  text-transform: inherit;
 }
-.theme-toggle span {
-  color: var(--accent);
+.theme-picker select:hover {
+  border-color: var(--accent);
+}
+.theme-picker select:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+.theme-picker option {
+  background: #fff;
+  color: #17244b;
 }
 .menu-button {
   display: none;
@@ -1328,6 +1363,7 @@ footer {
     text-transform: uppercase;
   }
   .nav-links {
+    align-items: flex-start;
     background: var(--deep);
     display: none;
     flex-direction: column;
