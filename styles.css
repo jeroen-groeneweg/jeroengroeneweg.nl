@@ -40,6 +40,22 @@
   --accent-soft: #cdc4b4;
   --accent-bright: #ddd5c4;
 }
+
+:root[data-theme="tweakers"] {
+  --violet: #e0306a;
+  --green: #8a9618;
+  --accent: #e2ed45;
+  --accent-soft: #ddea3d;
+  --accent-bright: #e2ed45;
+}
+
+:root[data-theme="dpg"] {
+  --violet: #e0207f;
+  --green: #7b3ea0;
+  --accent: #ffbc27;
+  --accent-soft: #ffd27a;
+  --accent-bright: #e84b39;
+}
 * {
   box-sizing: border-box;
 }

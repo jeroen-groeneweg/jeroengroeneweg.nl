@@ -3,7 +3,7 @@
 // before first paint; the menu dropdown lists the themes below.
 (() => {
   const storageKey = 'color-theme';
-  const themes = { ocean: 'Ocean', lagoon: 'Lagoon', whisper: 'Whisper', moments: 'Moments' };
+  const themes = { ocean: 'Ocean', lagoon: 'Lagoon', whisper: 'Whisper', moments: 'Moments', tweakers: 'Tweakers', dpg: 'DPG' };
   const defaultTheme = 'whisper';
 
   function apply(theme) {
