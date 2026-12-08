@@ -160,6 +160,7 @@ a {
   gap: 30px;
 }
 .nav-links a,
+.login-button,
 .theme-picker {
   color: #fff;
   font-family: "DM Mono", monospace;
@@ -167,7 +168,14 @@ a {
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.nav-links a:hover {
+.login-button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-links a:hover,
+.login-button:hover {
   color: var(--accent);
 }
 .theme-picker {
@@ -505,11 +513,36 @@ h2 em {
   background: #ffffff;
   padding: 0 28px 12px;
 }
-.story-lock {
-  padding: 24px 0 16px;
+.login-dialog {
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 32px 28px 28px;
 }
-.bridgefund-story .story-lock p + p {
+.login-dialog::backdrop {
+  background: color-mix(in srgb, var(--deep) 70%, transparent);
+}
+.story-lock {
+  position: relative;
+}
+.story-lock p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+.story-lock p + p {
   margin-top: 8px;
+}
+.story-lock .login-close {
+  background: none;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  padding: 0 4px;
+  position: absolute;
+  right: -12px;
+  top: -24px;
 }
 .story-lock-title {
   font-weight: 700;
@@ -557,7 +590,7 @@ h2 em {
   outline: 3px solid var(--violet);
   outline-offset: 2px;
 }
-.bridgefund-story .story-lock-error {
+.story-lock .story-lock-error {
   color: #b42318;
   margin-top: 12px;
 }

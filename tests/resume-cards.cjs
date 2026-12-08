@@ -15,7 +15,7 @@ const { unlockStory } = require('./story-unlock.cjs');
       assert.equal(await cards.count(), 3);
       assert.deepEqual(await cards.locator('h3').allTextContents(), ['BridgeFund', 'DPG Media', 'Tweakers']);
       assert.equal(await cards.locator('li').count(), 14);
-      assert.equal(await page.locator('.case-studies .eyebrow').textContent(), 'Earlier Work');
+      assert.equal(await page.locator('.case-studies .eyebrow').textContent(), 'Experience - Earlier Work');
       assert.ok(!(await cards.allTextContents()).join('').includes('METRIC NEEDED'));
       assert.ok(await page.evaluate(() => {
         const matching = (first, second) => {
