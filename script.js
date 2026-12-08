@@ -1,18 +1,5 @@
-// Native details names keep one year and one chapter open. Reset nested
-// chapters when their year closes so reopening a year starts at its overview.
-document.querySelectorAll('.story-year').forEach((year) => {
-  year.addEventListener('toggle', () => {
-    if (!year.open) {
-      year.querySelectorAll('details[open]').forEach((chapter) => {
-        chapter.open = false;
-      });
-    }
-  });
-});
-
 // Wait for sibling content to close and the layout to settle before
 // placing the newly opened heading below the fixed navigation.
-// story-lock.js also calls this for chapters it reveals after unlocking.
 function bindStorySection(section) {
   const heading = section.querySelector(':scope > summary');
   heading.addEventListener('click', (event) => {
@@ -45,7 +32,22 @@ function bindStorySection(section) {
     });
   });
 }
-document.querySelectorAll('.story-year, .story-chapter').forEach(bindStorySection);
+
+// The story ships encrypted; story-lock.js calls this once it is decrypted.
+// Native details names keep one year and one chapter open. Reset nested
+// chapters when their year closes so reopening a year starts at its overview.
+function bindStory(root) {
+  root.querySelectorAll('.story-year').forEach((year) => {
+    year.addEventListener('toggle', () => {
+      if (!year.open) {
+        year.querySelectorAll('details[open]').forEach((chapter) => {
+          chapter.open = false;
+        });
+      }
+    });
+  });
+  root.querySelectorAll('.story-year, .story-chapter').forEach(bindStorySection);
+}
 
 const particles = document.querySelector('.particles');
 const particleCount = 64;

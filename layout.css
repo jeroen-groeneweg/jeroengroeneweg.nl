@@ -112,6 +112,10 @@ footer {
 }
 
 @media (min-width: 761px) and (max-width: 1024px) {
+  .nav-links {
+    gap: 18px;
+  }
+
   .hero {
     min-height: 720px;
   }

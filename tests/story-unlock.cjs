@@ -13,11 +13,11 @@ function storyPassword() {
 async function unlockStory(page) {
   const password = storyPassword();
   await page.evaluate((value) => {
-    const form = document.querySelector('.story-lock');
+    const form = document.querySelector('.login-dialog form');
     form.password.value = value;
     form.requestSubmit();
   }, password);
-  await page.waitForFunction(() => document.querySelectorAll('.story-locked').length === 0);
+  await page.waitForFunction(() => !document.getElementById('private-experience'));
 }
 
 async function decryptStory() {
