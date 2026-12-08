@@ -1,74 +1,15 @@
 # jeroengroeneweg.nl
 
-The public portfolio site for Jeroen Groeneweg.
+The personal portfolio website of Jeroen Groeneweg, technology, AI and product executive.
 
-Header animation: expand the JG. mark into Jeroen Groeneweg when the existing navigation becomes fixed after 48px of scrolling; reverse at the top. CSS reveals the first and last names with a slight stagger, upward motion and blur, while the teal dot fades out. The home link keeps a stable accessible name. Reduced motion disables transitions. Scope is limited to the wordmark; the main risk is overlap with navigation on narrow screens. Run `node tests/wordmark.cjs` to check both scroll directions, mobile menu access, restored scroll state, reduced motion and fit at mobile and desktop widths.
+The site gives an overview of my experience, a selection of projects outside the day job and ways to get in touch. Some sections are available to logged-in visitors only.
 
-The contact LinkedIn button includes a monochrome, decorative inline SVG icon that inherits the button colour and leaves its accessible link label unchanged.
+## Built with
 
-Earlier Work reproduces the three executive résumé cards with their original text, logos, brand borders and right-hand colour bands. Typography matches the BridgeFund chapters: Manrope, 17px body text with 1.75 line spacing, and responsive 18–22px bold headings. Desktop uses two bullet columns; screens at 760px and below use one column and a narrower decorative band for readability. Run `node tests/resume-cards.cjs` to check typography parity, headings, bullet counts, image loading and responsive columns. The source résumé's BridgeFund profit wording is preserved verbatim and differs from the later story figures; changes to those claims require an editorial decision.
+- Plain HTML, CSS and JavaScript, with no framework or build step
+- Hosted on GitHub Pages and deployed automatically from `main` with GitHub Actions
+- Browser tests with Playwright in `tests/`
 
-The contact section invites professional and personal conversations, with a prominent email-address link, LinkedIn and a downloadable résumé. It uses the site's light cream background and dark text; decorative particles animate only when reduced motion is not requested. Run `node tests/contact.cjs` to verify contact links, the PDF asset, responsive fit and reduced-motion behaviour.
+## Contact
 
-Colour themes: the menu has a Theme dropdown with BridgeFund (the original navy, teal and cream palette), DPG (the DPG Media brand purple, magenta, orange and yellow) and Tweakers (the Tweakers brand black, crimson and lime, the default). Body text and labels meet WCAG AA contrast. Palettes are CSS custom properties in `styles.css`: BridgeFund in `:root`, the others override it under `:root[data-theme="..."]`; `defaultTheme` in `theme.js` sets which one first-time visitors see. `theme.js` loads in the head so a saved choice (localStorage) applies before first paint. Brand logos and résumé card colours stay fixed. To add a theme, add a `data-theme` block and its name to the `themes` list in `theme.js`. Run `node tests/theme.cjs` to check the default, the dropdown options, switching and persistence.
-
-It is a static site designed for GitHub Pages. Changes merged into `main` deploy through the included GitHub Actions workflow.
-
-The BridgeFund chapters are password protected. The intro and year headings stay public; each year body ships only as AES-256-GCM ciphertext in `public/story.enc.js` (key derived from one shared password with PBKDF2-SHA256, 600,000 iterations). Opening a year shows a password form and the contact email. The correct password decrypts the story in the browser, and the derived key is kept in sessionStorage for that browser session. Because the ciphertext is public, use a long random password. The plaintext lives in the gitignored `story/story.html`, never in the repository. To edit the story:
-
-```sh
-read -rs STORY_PASSWORD && export STORY_PASSWORD
-node scripts/story.mjs decrypt   # public/story.enc.js -> story/story.html
-# edit story/story.html
-node scripts/story.mjs encrypt   # story/story.html -> public/story.enc.js
-```
-
-To change the password, decrypt with the old one and encrypt with the new one. Story tests need the password: `STORY_PASSWORD=... node tests/story-lock.cjs` checks that no published file contains the plaintext, the wrong password is rejected, and unlocking reveals all chapters with working accordions.
-
-“My Work” contains the BridgeFund story organised by year, introduced by a short explanation of its practical lessons and purpose. Years one through four contain six, nine, seven and six chapters respectively, each with a recap. Year four is explicitly in progress and closes with a reflection across the whole story. Native HTML details and summary elements support mouse, touch and keyboard. Shared name attributes allow only one year and one chapter (including recaps) to be open at a time; opening a chapter keeps its parent year open. A toggle listener resets nested chapters when their year closes. All years and chapters are collapsed on initial load.
-
-Opening a year or chapter preserves the clicked heading's viewport position synchronously while the previous section closes, preventing a layout jump before the animation. It then positions the heading 16 pixels below the fixed navigation after the accordion layout settles. Native smooth scrolling makes the change of reading position visible; visitors with prefers-reduced-motion enabled receive an instant scroll instead. The browser controls the animation duration and easing. The accordion regression test checks the first frame as well as final alignment.
-
-Reading layout: year introductions, chapter summaries and chapter bodies have a centred 780px maximum width within the full-width year cards. The first paragraph of each year uses a larger lead style. Lessons and questions remain together in pale teal; each reading/listening resource is a separate warm-tinted card beneath them. Preserve all wording when changing presentation.
-
-Each year introduction ends with one pull quote taken verbatim from the existing story. Selective bold emphasis is limited to eight narrative phrases across the four years; lessons and questions retain their wording and styling. No external images are used for these editorial accents.
-
-Run the accordion regression check with `node tests/story-accordion.cjs` in an environment with Playwright and Chromium installed. It covers desktop and mobile, keyboard interaction, exclusive year/chapter/recap opening, resetting chapters when a year closes, heading alignment in both switching directions and the white reading background.
-
-Each chapter groups related sentences into readable paragraphs. Its closing notes include a concise lesson, a practical question and a linked reading or listening resource. All 28 resources are distinct: do not repeat a book, episode or article, including different excerpts from the same book. Run `node tests/story-resources.cjs` to check titles, links and SRE book reuse. Resources are suggestions for further exploration, not claims that the author used them at BridgeFund. Links point to authors, publishers or the original programme. The year one recap retains the four key ingredients. Keep text in index.html and accordion styling in styles.css. Verify both default open states and keyboard toggling when changing the chapter layout.
-
-Year summaries use decorative outline icons for foundations, connected systems, customer outcomes and scaling. Lesson, question and resource headings also use decorative inline SVGs, hidden from assistive technology. Expanded reading panels use white (#ffffff), distinct from the beige page (#f6eee3) and pale teal summaries. A closing acknowledgement outside the accordions credits the team and identifies the narrative as the CPTO’s perspective. Preserve the lesson and question text when adjusting these visual elements. Check keyboard toggling, icon alignment and overflow at 320, 390, 760 and 1440 pixels.
-
-Year three covers security ownership, customer understanding, shared data, customer journeys, outcome-based OKRs and KPIs, the My BridgeFund web application, and portfolio monitoring. Bank connections illustrate the goal-setting approach without disclosing a percentage. No legal compliance level is claimed. Validate at desktop, tablet and mobile widths, including keyboard expansion and horizontal overflow.
-
-Year four covers growing customer-focused teams, adopting agentic engineering, shared AI context, engineering accountability, operational gaps and revisiting build versus buy. The 2025 profit of approximately €1m is distinguished from the 2026 target of approximately €20m, including in the results card. No unverified AI containment, privacy guarantee or completed reconciliation migration is claimed. Preserve concise lessons, first-person narrative and existing reading resources.
-
-The Arcade cabinets project contains a photo story of Jeroen and Rutger’s build, credits Leo’s woodworking help, and links to the original Dutch ArcadeWinkel article. The three photos in `public/arcade/` come from that build log (images 60, 18 and 50). The finished cabinet keeps its portrait proportions; construction photos stack on small screens. Switching project tabs restores the full arcade story. Run `node tests/projects.cjs` to check photo loading, tab switching, source link and responsive fit.
-
-Game development now opens a playable black-and-white Pong canvas. Press Enter while the game is focused (or use Start), use ↑/↓ for the left paddle, and race the computer to five points. Paddle impact changes the ball angle and gradually increases its speed; the computer has bounded speed, reaction delay and aiming error. Touch players can hold the two arrow buttons. Escape, loss of focus, a hidden browser tab or scrolling the canvas out of view pauses play; Enter resumes. Changing projects disposes of the animation and listeners, and returning starts a fresh match. The game project pairs a hobby story and fighter-selection screenshot with a user-controlled gameplay video and playable Pong. Desktop uses two columns; mobile stacks all content. Media lives in `public/games/`; the video retains audio, uses a poster and loads only on demand. Switching projects pauses video playback and disposes of Pong.
-
-Pong's framework-independent rules live in `src/pong-engine.ts`; its canvas and controls are in `src/pong.ts`. Strict-check with `node_modules/.bin/tsc -p tsconfig.pong.json`, then rebuild the committed browser script using `node_modules/.bin/esbuild src/pong.ts --bundle --format=iife --global-name=PortfolioPong --target=es2020 --outfile=pong.js`. GitHub Pages serves that plain JavaScript without a build step. Run rule tests with `../node_modules/.bin/vitest run --config vitest.pong.config.mjs` (Vitest is currently supplied by the parent workspace), then `node tests/pong.cjs` and `node tests/projects.cjs` for browser and project-switching checks.
-
-Projects use the full section width, with the three project buttons above the content: a horizontal row on desktop and tablet, and stacked buttons on mobile. The project introduction has an 800px maximum width. `node tests/projects.cjs` checks this layout alongside project switching.
-
-Run `node tests/game-media.cjs` to verify the game screenshot, video playback, responsive layout, Pong controls and fresh state when switching projects.
-
-Arcade and game development share 28px desktop / 20px mobile insets and top-aligned descriptions. Arcade photos retain their proportions with smaller height caps. Project panels share a grid cell, reserving the tallest natural height at each viewport so switching does not move the contact section. Inactive panels are invisible, inert and hidden from assistive technology; Pong and video stop on exit. `tests/projects.cjs` checks equal panel heights and a stable contact-section position.
-
-The arcade gallery now uses six original article photos: two portrait views of the finished cabinet, followed by a two-column build sequence (wooden panels, drilling, wiring and control-panel artwork). Additional source image numbers are 57, 7 and 45. Landscape thumbnails use a shallow crop on desktop to fill the card, and a 4:3 crop on narrow screens. Matching project heights remain reserved.
-
-Arcade and game-development descriptions share explicit kicker line height, heading line height, paragraph margins and typography, preventing inherited styles from offsetting their text.
-
-Project photos are monochrome until hover or keyboard focus, with a 350ms fade to colour (instant with reduced motion). Clicking or pressing Enter opens the original image in a full-colour native modal dialog. Close, Escape or clicking the backdrop dismisses it and restores focus. The background is locked while open; inactive project photos remain inert. Pong retains its colours. Source: `src/project-photos.ts`, bundled through the existing Pong build command. Run `node tests/project-photos.cjs` for viewer checks.
-
-The gameplay video poster is also monochrome and fades to colour on hover or keyboard focus. Once playback starts, the video remains in colour. Reduced-motion preferences disable the fade.
-
-Smart-home systems uses the same two-column story layout and typography as Game development: an overview image beside the description, followed by a three-image gallery for energy, room control and presence mapping. Its four screenshots live in `public/home/`, share the monochrome hover treatment and open in the common enlarged-image viewer. On mobile, the content and gallery stack into one column.
-
-The Smart-home description links to the official Home Assistant site, the Everything Presence Pro product page and the Z-Wave Alliance. Links wrap on wider screens and stack on mobile. `tests/projects.cjs` checks their exact destinations.
-
-Mobile project layout: cards fit the active project's content instead of reserving the tallest hidden panel's height. At 760px and below, inactive cards are removed from layout, card insets scale from 14–20px, and story gaps are 20px. Cabinet portraits remain side by side, build photos use 4:3 thumbnails, and dashboard screenshots retain their original proportions. Desktop keeps equal-height panels. Acceptance: no trailing blank card area or horizontal overflow at 320–760px; photos and project switching remain accessible. The main risk is a layout shift on tab selection, so the mobile tests check the active card's content bounds, while desktop tests retain the stable-contact check. Validate with `node tests/projects.cjs`, `node tests/game-media.cjs` and `node tests/project-photos.cjs`.
-
-Follow-up: content-fitting project heights now apply at every viewport width, including tablets above 760px and desktop. Inactive panels use `display: none`, so the arcade gallery ends with only its intended card padding. Switching projects changes the section height to fit the selected content. `tests/projects.cjs` verifies bottom content bounds for all three projects at 320, 390, 760, 1024 and 1440px, replacing the former equal-height requirement.
-
-`/rendement-bv/` is a standalone Dutch calculator that compares what liquid funds in a Dutch BV earn after corporate income tax (Vpb): business savings, online savings/deposits, a bond ladder, MKB-lending platforms, a global ETF and a rental property. It shows yearly growth in a chart and table, and an allocation section that flags bank balances above the €100,000 deposit-guarantee limit. Default rates (October 2026) are sourced in the page footer and are editable; the page carries a not-advice disclaimer and names providers only as examples. Markup and styles live in `rendement-bv/index.html`, logic in `rendement-bv/rendement-bv.js`. Run `node tests/rendement-bv.cjs` to check rendering, the deposit-guarantee warning and horizontal overflow at 320, 390, 760 and 1440 pixels.
+Visit [jeroengroeneweg.nl](https://jeroengroeneweg.nl) to get in touch.
