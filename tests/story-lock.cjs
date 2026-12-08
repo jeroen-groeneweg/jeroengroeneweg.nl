@@ -32,7 +32,7 @@ const { storyPassword, decryptStory } = require('./story-unlock.cjs');
       await login.click();
       const dialog = page.locator('.login-dialog');
       assert.ok(await dialog.isVisible(), 'login dialog opens');
-      assert.equal(await dialog.locator('a[href="mailto:jeroen.groeneweg@gmail.com"]').count(), 1);
+      assert.equal(await dialog.locator('h2').textContent(), 'Login');
       assert.ok(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth), 'dialog fits at ' + width);
 
       await dialog.locator('input').fill('wrong password');

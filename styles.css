@@ -542,9 +542,6 @@ h2 em {
   line-height: 1.6;
   margin: 0;
 }
-.story-lock p + p {
-  margin-top: 8px;
-}
 .story-lock .login-close {
   background: none;
   color: var(--ink);
@@ -555,11 +552,9 @@ h2 em {
   right: -12px;
   top: -24px;
 }
-.story-lock-title {
-  font-weight: 700;
-}
-.story-lock a {
-  color: var(--teal);
+.login-title {
+  font-size: 28px;
+  margin: 0;
 }
 .story-lock-field {
   display: flex;
