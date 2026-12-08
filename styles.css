@@ -408,6 +408,17 @@ h2 em {
 .section-top .eyebrow {
   margin: 0;
 }
+/* Numbered with a counter so the numbers stay in order whether or not the
+   logged-in sections are shown. */
+main {
+  counter-reset: section;
+}
+.section-top {
+  counter-increment: section;
+}
+.section-top > span::before {
+  content: counter(section, decimal-leading-zero);
+}
 .section-top > span {
   color: var(--teal);
   font-family: "DM Mono", monospace;
