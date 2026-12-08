@@ -4,7 +4,7 @@
 (() => {
   const storageKey = 'color-theme';
   const themes = { bridgefund: 'BridgeFund', dpg: 'DPG', tweakers: 'Tweakers' };
-  const defaultTheme = 'tweakers';
+  const defaultTheme = 'bridgefund';
 
   function apply(theme) {
     document.documentElement.dataset.theme = theme;
